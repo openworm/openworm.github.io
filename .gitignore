@@ -8,3 +8,4 @@ war/img/.DS_Store
 .venv/
 *.pyc
 __pycache__/
+/CLAUDE.md

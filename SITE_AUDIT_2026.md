@@ -238,11 +238,11 @@ The homepage news feed was **broken since 2016** (Google Feed API shutdown). Fix
 
 | Issue | Details |
 |-------|---------|
-| Most recent event listed | **2021** (5 years ago) |
-| Events shown | 2013, 2014, 2016, 2018, 2021 |
-| Missing | Any events from 2022-2026 |
+| Most recent event listed | ~~**2021** (5 years ago)~~ ✅ **2025** |
+| Events shown | 2013, 2014, 2016, 2018, 2021, 2023, 2025 |
+| Missing | ~~Any events from 2022-2026~~ ✅ Added C. elegans 2023 (Glasgow) and International Worm Meeting 2025 (UC Davis) |
 
-**Recommendation:** Add recent conferences/workshops or archive the old events section.
+**Status:** Recent events added. Old neuroinformatics 2012–2014 conference links are still broken (see Section 1).
 
 ### Studentships Page - Stale Deadline
 
@@ -497,7 +497,7 @@ The `/kickstarter/` directory contains archived campaign pages with links to:
 |----------|----------|-------------|
 | ~~**CRITICAL**~~ ✅ | `openworm.tumblr.com` | ~~Last post July 2020~~ - **Migration script ready, 19 posts to backfill** |
 | ~~HIGH~~ ✅ | `science.html` | ~~10+ broken external links~~ - **7 dead links removed, 20+ updated to HTTPS** |
-| HIGH | `events.html` | No events since 2021, broken conference links |
+| MEDIUM | `events.html` | ~~No events since 2021~~ ✅ 2023 & 2025 events added; broken old conference links remain |
 | HIGH | `publications.html` | No publications since 2021, broken PDF link |
 | ~~MEDIUM~~ ✅ | `index.html` | ~~Google+ widget removed, html5shim removed, HTTP URLs fixed~~ |
 | MEDIUM | `studentships.html` | Outdated deadline reference |
