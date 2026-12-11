@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, Codex, etc.) when working with code in this repository. `CLAUDE.md` is a gitignored local stub that just imports this file.
+This file provides guidance to AI coding agents (Claude Code, Codex, etc.) when working with code in this repository. 
 
 ## Overview
 
