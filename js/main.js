@@ -13,17 +13,14 @@ $(document).pjax('a[data-pjax]', '#pjax-content', {fragment: '#pjax-content'});
 // things to do on pjax _link_ to page
 $(document).on('pjax:complete', function() {
     console.log('pjax:complete');
-    var loc = window.location.pathname;
-    if (loc === '/index.html' || loc === '/' || loc === '') {
+    loadPageFeeds();
+    var page = currentPage();
+    if (page === 'index.html') {
         loadDonationControls();
 	    reloadSocial();
-    } else if (loc === '/donate.html') {
+    } else if (page === 'donate.html') {
 	loadDonationControls();
-    } else if (loc === '/news.html') {
-	loadFullNewsFeed();
-    } else if (loc === '/events.html') {
-	loadEventsFeed();
-    } else if (loc === '/people.html') {
+    } else if (page === 'people.html') {
 	$.getScript("https://cdnjs.cloudflare.com/ajax/libs/mustache.js/2.2.0/mustache.min.js",
 		    function() {
 			loadContributors();
@@ -36,12 +33,12 @@ $(document).on('pjax:complete', function() {
 $(document).on('pjax:popstate', function() {
     console.log('pjax:popstate');
     $(document).on('pjax:end', function () {
-	var loc = window.location.pathname;
-	if (loc === '/donate.html') {
+	var loc = currentPage();
+	if (loc === 'donate.html') {
 	    // hack to make donate controls reload _after_ page load on back
 	    loadDonationControls();
 	}
-	else if (loc === '/index.html' || loc === '/' || loc === '') {
+	else if (loc === 'index.html') {
 	    // Twitter/X feed widget
 	    $('#fb-root').html('');
 	    $('#tweeter').html('<div style="text-align: center; padding: 40px;"><i class="fa fa-spinner fa-spin fa-2x"></i><p class="muted">Loading tweets...</p></div>');
@@ -81,29 +78,40 @@ $(window).on('load', function() {
     }
 
     // for specific pages:
-    var loc = window.location.pathname;
-    if (loc  === '/index.html' || loc === '/' || loc === '') {
-	//console.log('loc = index');
+    loadPageFeeds();
+    var page = currentPage();
+    if (page === 'index.html') {
 	loadGooglePlus();
 	loadFacebook();
 	loadTwitterFeed();
-	refreshNews();
 	$('.nav li').removeClass('active');
 	$('#home').addClass('active');
-    } else if (loc === '/donate.html') {
-	//console.log('loc = donate');
+    } else if (page === 'donate.html') {
 	loadDonationControls();
-    } else if (loc === '/news.html') {
-	loadFullNewsFeed();
-    } else if (loc === '/events.html') {
-	loadEventsFeed();
-    } else if (loc === '/people.html') {
+    } else if (page === 'people.html') {
 	$.getScript("https://cdnjs.cloudflare.com/ajax/libs/mustache.js/2.2.0/mustache.min.js",
 		    function() {
 			loadContributors();
 		    })
     }
 })
+
+
+// The page's file name ('index.html', 'events.html', ...), whatever prefix the
+// site is served under: '/events.html' on openworm.org, but also
+// '/openworm.github.io/events.html' from a parent folder, or a file:// path.
+function currentPage() {
+    var name = window.location.pathname.split('/').pop();
+    return name || 'index.html';
+}
+
+// Fill whichever Tumblr feeds this page has a container for. Keyed on the
+// container rather than the URL, so the feeds load however the page is served.
+function loadPageFeeds() {
+    if ($('#news-feed').length)      refreshNews();
+    if ($('#news-feed-full').length) loadFullNewsFeed();
+    if ($('#events-feed').length)    loadEventsFeed();
+}
 
 
 function donate(){
@@ -121,13 +129,11 @@ function donate(){
 
 function setNavigation() {
     $(".nav li").removeClass('active');
-    var path = window.location.pathname;
+    var page = currentPage();
 
     $(".nav a").each(function() {
-        var href = $(this).attr('href');
-	// href is returned as ./index.hml, so add . to path
-	// this is most likely error moving from local to online site?
-        if ('.' + path === href) {
+        // nav links are written as ./index.html, ./news.html, ...
+        if ($(this).attr('href') === './' + page) {
             $(this).closest('li').addClass('active');
 	    return;
         }
